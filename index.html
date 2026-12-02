@@ -865,5 +865,6 @@ $('#gen').onclick=()=>{const c=accMake();
 const link=location.href.split('#')[0].split('?')[0]+'#acces-'+c;const m='Coucou ! Voici ton code d’accès à ton espace 🤍\n\n'+c+'\n\nTouche ce lien, ton espace s’ouvre avec ton code déjà mis :\n'+link+'\n\nTu le fais une seule fois et c’est bon';
 $('#msg').textContent=m;$('#acts').style.display='block';$('#wa2').href='https://wa.me/?text='+encodeURIComponent(m);window._m=m};
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(window._m);toast('Message copié ✨')}catch(e){toast('Copie impossible : sélectionne le texte')}};
+addEventListener('hashchange',()=>{if(/^#(clementine|acces-)/i.test(location.hash))location.reload()});
 if(location.hash==='#clementine'){go('s-adm');admUI()}else if(S.auth&&S.name&&!pc){go('s-home');showLock()}else go('s-land');
 </script></body></html>
